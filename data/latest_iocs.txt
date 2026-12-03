@@ -1,4 +1,4 @@
-# Chitalu Cyber Lab - Threat Intel Snapshot (2026-12-02 10:26 UTC)
+# Chitalu Cyber Lab - Threat Intel Snapshot (2026-12-03 14:46 UTC)
 CVE-2026-125160	cisa-kev	kev:TYPO3
 CVE-2026-61500	cisa-kev	kev:Rejetto
 CVE-2026-120705	cisa-kev	kev:OSGeo
