@@ -1,4 +1,5 @@
-# Chitalu Cyber Lab - Threat Intel Snapshot (2026-12-03 14:46 UTC)
+# Chitalu Cyber Lab - Threat Intel Snapshot (2026-12-04 13:14 UTC)
+CVE-2026-87887	cisa-kev	kev:Acronis
 CVE-2026-125160	cisa-kev	kev:TYPO3
 CVE-2026-61500	cisa-kev	kev:Rejetto
 CVE-2026-120705	cisa-kev	kev:OSGeo
@@ -48,7 +49,6 @@ CVE-2026-111357	cisa-kev	kev:Ivanti
 CVE-2026-97229	cisa-kev	kev:GitLab
 CVE-2026-76418	cisa-kev	kev:Cisco
 CVE-2026-41709	cisa-kev	kev:Broadcom
-CVE-2026-46300	cisa-kev	kev:Linux
 /*!	spamhaus-drop	malicious-netblock
 *   _____       _             __                 _____                               ______ _       _   _	spamhaus-drop	malicious-netblock
 *  |_   _|     | |           / _|               |_   _|                             |  ____| |     | | (_)	spamhaus-drop	malicious-netblock
