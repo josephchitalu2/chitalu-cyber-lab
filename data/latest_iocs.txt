@@ -1,4 +1,7 @@
-# Chitalu Cyber Lab - Threat Intel Snapshot (2026-12-04 13:14 UTC)
+# Chitalu Cyber Lab - Threat Intel Snapshot (2026-12-05 06:48 UTC)
+CVE-2026-139934	cisa-kev	kev:Microsoft
+CVE-2026-80325	cisa-kev	kev:Ping Identity
+CVE-2026-80326	cisa-kev	kev:Ping Identity
 CVE-2026-87887	cisa-kev	kev:Acronis
 CVE-2026-125160	cisa-kev	kev:TYPO3
 CVE-2026-61500	cisa-kev	kev:Rejetto
@@ -46,9 +49,6 @@ CVE-2024-27834	cisa-kev	kev:Apple
 CVE-2026-119977	cisa-kev	kev:WordPress
 CVE-2026-118527	cisa-kev	kev:Ivanti
 CVE-2026-111357	cisa-kev	kev:Ivanti
-CVE-2026-97229	cisa-kev	kev:GitLab
-CVE-2026-76418	cisa-kev	kev:Cisco
-CVE-2026-41709	cisa-kev	kev:Broadcom
 /*!	spamhaus-drop	malicious-netblock
 *   _____       _             __                 _____                               ______ _       _   _	spamhaus-drop	malicious-netblock
 *  |_   _|     | |           / _|               |_   _|                             |  ____| |     | | (_)	spamhaus-drop	malicious-netblock
