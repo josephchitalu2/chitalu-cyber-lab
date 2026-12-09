@@ -1,4 +1,4 @@
-# Chitalu Cyber Lab - Threat Intel Snapshot (2026-12-08 23:18 UTC)
+# Chitalu Cyber Lab - Threat Intel Snapshot (2026-12-09 10:25 UTC)
 CVE-2026-145693	cisa-kev	kev:Microsoft
 CVE-2026-139934	cisa-kev	kev:Microsoft
 CVE-2026-80325	cisa-kev	kev:Ping Identity
