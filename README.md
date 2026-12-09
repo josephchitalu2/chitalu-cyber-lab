@@ -34,3 +34,12 @@ python3 main.py aws-live-audit
 python3 main.py risk-report
 python3 main.py ship-elk
 ```
+
+## Documentation
+- **[CSPM Guide](docs/CSPM_GUIDE.md)** — Static IaC/IAM auditing and LocalStack live API checks
+- **[SOC & ELK Setup](docs/SOC_ELK_SETUP.md)** — ECS telemetry export and Dockerized ELK pipeline
+- **[Risk Register](reports/RISK_REGISTER.md)** — Generated GRC risk register mapped to NIST CSF & ISO 27001
+- **[Engineering Standards](STANDARDS.md)** — Seven-stage delivery gates from brief to production
+- **[Brand Guidelines](BRAND.md)** — Visual identity, tokens, and voice
+- **[Delivery Kit](docs/DELIVERY_KIT.md)** — Shared release scripts and GitHub workflow templates
+- **[Auto-Maintenance Notes](docs/AUTO_MAINTENANCE_FIX.md)** — Scheduled data-branch publishing workflow
