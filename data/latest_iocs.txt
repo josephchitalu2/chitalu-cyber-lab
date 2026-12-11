@@ -1,4 +1,8 @@
-# Chitalu Cyber Lab - Threat Intel Snapshot (2026-12-10 02:39 UTC)
+# Chitalu Cyber Lab - Threat Intel Snapshot (2026-12-11 05:33 UTC)
+CVE-2026-136858	cisa-kev	kev:JetBrains
+CVE-2026-147577	cisa-kev	kev:Fortinet
+CVE-2026-0342	cisa-kev	kev:Palo Alto Networks
+CVE-2026-105519	cisa-kev	kev:Microsoft
 CVE-2026-23871	cisa-kev	kev:Meta Platforms
 CVE-2026-52910	cisa-kev	kev:Linux
 CVE-2026-142748	cisa-kev	kev:Microsoft
@@ -45,10 +49,6 @@ CVE-2026-124194	cisa-kev	kev:Microsoft
 CVE-2026-111793	cisa-kev	kev:Openwave Messaging Limited
 CVE-2026-20320	cisa-kev	kev:Cisco
 CVE-2026-111560	cisa-kev	kev:Barracuda Networks
-CVE-2026-116606	cisa-kev	kev:Barracuda Networks
-CVE-2026-125350	cisa-kev	kev:Google
-CVE-2026-102895	cisa-kev	kev:GPUStack
-CVE-2026-123158	cisa-kev	kev:OpenBSD
 /*!	spamhaus-drop	malicious-netblock
 *   _____       _             __                 _____                               ______ _       _   _	spamhaus-drop	malicious-netblock
 *  |_   _|     | |           / _|               |_   _|                             |  ____| |     | | (_)	spamhaus-drop	malicious-netblock
