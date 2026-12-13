@@ -1,5 +1,5 @@
 # Automated GRC Risk Register (Network + Cloud Posture)
-**Generated:** 2026-12-12 05:29 UTC | **Active CISA KEV Context:** 50 tracked vulnerabilities
+**Generated:** 2026-12-13 04:04 UTC | **Active CISA KEV Context:** 50 tracked vulnerabilities
 
 | Risk ID | Asset / Resource | Finding | Score | Severity | SLA | NIST CSF | ISO 27001 | Remediation |
 | :--- | :--- | :--- | :---: | :---: | :---: | :--- | :--- | :--- |
