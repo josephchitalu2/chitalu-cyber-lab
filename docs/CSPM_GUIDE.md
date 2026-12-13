@@ -24,3 +24,20 @@ Start the local AWS emulator (S3, IAM, EC2), probe resources, and export finding
     python3 main.py ship-elk
 
 Supporting scripts: `cspm/seed_localstack.py`, `cspm/localstack_probe.py`, and `cspm/auto_remediate.py`.
+
+
+## IAM policy input safety and coverage
+
+The IAM analyser reads at most 1 MiB and validates UTF-8 JSON, duplicate object
+keys, the top-level document, the Statement collection, statement objects,
+Effect, Action, Resource and Condition types. Invalid or incomplete statement
+shapes produce explicit review/error findings and are not silently treated as
+safe. `NotAction` and `NotResource` require set-complement evaluation; this
+starter reports them for manual review rather than implying full coverage.
+
+The checks are heuristic and intentionally narrow. They are not an AWS policy
+simulator, an exhaustive IAM authorisation evaluator or a CIS certification.
+Review effective permissions with AWS's current policy evaluation tools before
+deployment. Test using the fictional policies under `cspm/lab_targets/` and
+`cspm/hardened_targets/`; do not scan an AWS account without its owner's
+explicit permission.

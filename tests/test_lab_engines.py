@@ -1,8 +1,11 @@
+import json
+import tempfile
 import unittest
 from pathlib import Path
 from risk.scorer import calculate_risk_score
-from cspm.iam_analyzer import audit_iam_policy
+from cspm.iam_analyzer import audit_iam_policy, MAX_POLICY_BYTES
 from cspm.iac_auditor import audit_terraform, audit_dockerfile, run_cspm_audit
+
 
 class TestSecurityEngines(unittest.TestCase):
     def test_risk_scoring_critical_threshold(self):
@@ -15,14 +18,57 @@ class TestSecurityEngines(unittest.TestCase):
         iam_findings = audit_iam_policy(Path("cspm/lab_targets/ci_deploy_iam_policy.json"))
         tf_findings = audit_terraform(Path("cspm/lab_targets/prod_vpc_s3.tf"))
         docker_findings = audit_dockerfile(Path("cspm/lab_targets/Dockerfile"))
-
         self.assertGreaterEqual(len(iam_findings), 2)
         self.assertGreaterEqual(len(tf_findings), 3)
         self.assertGreaterEqual(len(docker_findings), 3)
 
     def test_cspm_hardened_targets_zero_findings(self):
-        findings_count = run_cspm_audit("cspm/hardened_targets")
-        self.assertEqual(findings_count, 0)
+        self.assertEqual(run_cspm_audit("cspm/hardened_targets"), 0)
+
+    def test_iam_policy_malformed_shapes_fail_closed(self):
+        documents = [
+            "[]", '{"Statement": [null]}',
+            '{"Statement": [{"Effect": "Allow", "Action": null, "Resource": "*"}]}',
+            '{"Statement": [{"Effect": "Allow", "Action": "*", "Resource": "*", "Condition": []}]}',
+            '{"Statement": [{"Effect": ["Allow"], "Action": "*", "Resource": "*"}]}',
+            '{"Statement": [{"Effect": "Maybe", "Action": "*", "Resource": "*"}]}',
+            '{"Statement": [{"Effect": "Allow", "Action": "*"}]}',
+        ]
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "invalid-policy.json"
+            for document in documents:
+                with self.subTest(document=document):
+                    path.write_text(document, encoding="utf-8")
+                    findings = audit_iam_policy(path)
+                    self.assertTrue(findings)
+                    self.assertTrue(any(x.startswith(("[REVIEW |", "[ERROR |")) for x in findings))
+
+    def test_iam_policy_rejects_duplicate_json_keys(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "duplicate.json"
+            path.write_text(
+                '{"Statement":{"Effect":"Allow","Action":"*","Action":"s3:GetObject","Resource":"*"}}',
+                encoding="utf-8",
+            )
+            findings = audit_iam_policy(path)
+            self.assertEqual(len(findings), 1)
+            self.assertTrue(findings[0].startswith("[ERROR |"))
+
+    def test_iam_policy_flags_unanalysed_notaction_explicitly(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "not-action.json"
+            path.write_text(json.dumps({"Statement": {"Effect": "Allow", "NotAction": "iam:*", "Resource": "*"}}))
+            findings = audit_iam_policy(path)
+            self.assertEqual(len(findings), 1)
+            self.assertTrue(findings[0].startswith("[REVIEW |"))
+            self.assertIn("NotAction/NotResource", findings[0])
+
+    def test_iam_policy_file_size_is_bounded(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "large.json"
+            path.write_bytes(b" " * (MAX_POLICY_BYTES + 1))
+            self.assertIn("byte limit", audit_iam_policy(path)[0])
+
 
 if __name__ == "__main__":
     unittest.main()

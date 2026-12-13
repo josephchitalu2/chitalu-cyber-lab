@@ -9,7 +9,7 @@ A unified, zero-dependency Security Engineering platform covering Attack-Surface
 - **`crypto_audit/`**: TLS protocol, cipher suite, certificate expiration, and HSTS posture auditor (`tls_auditor.py`).
 - **`risk/`**: Quantitative GRC risk scoring engine (`scorer.py`) mapped to NIST CSF and ISO 27001 controls (`reports/RISK_REGISTER.md`).
 - **`soc_elk/`**: Elastic Common Schema (ECS) JSON telemetry exporter (`ecs_shipper.py`) and Dockerized ELK Stack pipeline.
-- **`cspm/`**: Static Cloud Security Posture Management auditing AWS IAM policies, Terraform (`.tf`), and Dockerfiles against CIS benchmarks.
+- **`cspm/`**: Static Cloud Security Posture Management auditing AWS IAM policies, Terraform (`.tf`), and Dockerfiles against CIS-inspired checks. IAM input is size-bounded, schema-checked and duplicate-key rejecting; unsupported `NotAction`/`NotResource` statements are surfaced for manual review.
 - **`tests/`**: Automated unit test suite verified on every push via GitHub Actions.
 
 ## CLI Usage
