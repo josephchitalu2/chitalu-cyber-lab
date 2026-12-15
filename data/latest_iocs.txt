@@ -1,4 +1,4 @@
-# Chitalu Cyber Lab - Threat Intel Snapshot (2026-12-14 03:31 UTC)
+# Chitalu Cyber Lab - Threat Intel Snapshot (2026-12-15 09:46 UTC)
 CVE-2026-140097	cisa-kev	kev:Vite
 CVE-2026-136858	cisa-kev	kev:JetBrains
 CVE-2026-147577	cisa-kev	kev:Fortinet
