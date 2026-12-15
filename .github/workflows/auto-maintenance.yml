@@ -1,37 +1,32 @@
 name: Automated Lab Maintenance & Posture Refresh
-
 on:
   schedule:
     - cron: "0 */12 * * *"
   workflow_dispatch:
-
 permissions:
-  contents: write
-
+  contents: read
 concurrency:
   group: auto-maintenance
   cancel-in-progress: false
-
 jobs:
   maintain-and-refresh:
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
-
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - name: Set up Python
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: "3.12"
-
       - name: Run unit test suite
         run: python3 -m unittest discover -s tests -v
-
       - name: Sync Threat Intel, Audit Cloud IaC & Refresh Reports
         run: |
           python3 main.py sync-intel
           python3 main.py cloud-audit cspm/lab_targets
           python3 main.py risk-report
-
       - name: Publish refreshed data (never touches main)
         run: ./scripts/bot-publish-data.sh data/latest_iocs.txt data/ecs_telemetry.ndjson reports/RISK_REGISTER.md
