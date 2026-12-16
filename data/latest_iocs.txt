@@ -1,4 +1,25 @@
-# Chitalu Cyber Lab - Threat Intel Snapshot (2026-12-16 05:42 UTC)
+# Chitalu Cyber Lab - Threat Intel Snapshot (2026-12-16 20:53 UTC)
+CVE-2022-32793	cisa-kev	kev:Apple
+CVE-2022-26771	cisa-kev	kev:Apple
+CVE-2024-3157	cisa-kev	kev:Google
+CVE-2026-120017	cisa-kev	kev:SAP
+CVE-2025-29927	cisa-kev	kev:Vercel
+CVE-2026-86934	cisa-kev	kev:Claris
+CVE-2026-58072	cisa-kev	kev:Veeam
+CVE-2026-58073	cisa-kev	kev:Veeam
+CVE-2026-41225	cisa-kev	kev:F5
+CVE-2025-54249	cisa-kev	kev:Adobe
+CVE-2025-4576	cisa-kev	kev:Liferay
+CVE-2025-4123	cisa-kev	kev:Grafana
+CVE-2025-4388	cisa-kev	kev:Liferay
+CVE-2025-46337	cisa-kev	kev:ADOdb
+CVE-2024-38474	cisa-kev	kev:Apache
+CVE-2024-25608	cisa-kev	kev:Liferay
+CVE-2024-37152	cisa-kev	kev:Argo Project
+CVE-2023-45648	cisa-kev	kev:Apache
+CVE-2022-0342	cisa-kev	kev:Zyxel
+CVE-2026-142383	cisa-kev	kev:Fortinet
+CVE-2026-131524	cisa-kev	kev:Cisco
 CVE-2026-142119	cisa-kev	kev:ONLYOFFICE
 CVE-2026-123903	cisa-kev	kev:Broadcom
 CVE-2026-140097	cisa-kev	kev:Vite
@@ -28,27 +49,6 @@ CVE-2025-41450	cisa-kev	kev:Danfoss
 CVE-2023-25914	cisa-kev	kev:Danfoss
 CVE-2023-25915	cisa-kev	kev:Danfoss
 CVE-2026-133324	cisa-kev	kev:Mitel
-CVE-2026-133275	cisa-kev	kev:Mitel
-CVE-2026-133311	cisa-kev	kev:Mitel
-CVE-2026-133303	cisa-kev	kev:Mitel
-CVE-2026-133323	cisa-kev	kev:Mitel
-CVE-2026-132224	cisa-kev	kev:Optimizely
-CVE-2026-131914	cisa-kev	kev:Idunno
-CVE-2026-132165	cisa-kev	kev:Drupal
-CVE-2026-133968	cisa-kev	kev:Project MONAI
-CVE-2026-134624	cisa-kev	kev:N-able
-CVE-2026-129448	cisa-kev	kev:Apache
-CVE-2026-123890	cisa-kev	kev:Broadcom
-CVE-2025-42884	cisa-kev	kev:SAP
-CVE-2026-76466	cisa-kev	kev:Cisco
-CVE-2024-10441	cisa-kev	kev:Synology
-CVE-2026-40217	cisa-kev	kev:BerriAI
-CVE-2026-90817	cisa-kev	kev:Vanderbilt University
-CVE-2026-90436	cisa-kev	kev:Apache
-CVE-2026-115731	cisa-kev	kev:Perforce
-CVE-2026-114713	cisa-kev	kev:UnrealIRCd
-CVE-2026-123039	cisa-kev	kev:Check Point
-CVE-2026-124194	cisa-kev	kev:Microsoft
 /*!	spamhaus-drop	malicious-netblock
 *   _____       _             __                 _____                               ______ _       _   _	spamhaus-drop	malicious-netblock
 *  |_   _|     | |           / _|               |_   _|                             |  ____| |     | | (_)	spamhaus-drop	malicious-netblock
