@@ -1,4 +1,4 @@
-# Chitalu Cyber Lab - Threat Intel Snapshot (2026-12-18 04:36 UTC)
+# Chitalu Cyber Lab - Threat Intel Snapshot (2026-12-18 17:30 UTC)
 CVE-2026-151754	cisa-kev	kev:Barracuda Networks
 CVE-2026-154269	cisa-kev	kev:Drupal
 CVE-2026-133146	cisa-kev	kev:Ping Identity
