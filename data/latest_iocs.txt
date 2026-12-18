@@ -1,6 +1,7 @@
-# Chitalu Cyber Lab - Threat Intel Snapshot (2026-12-17 17:47 UTC)
+# Chitalu Cyber Lab - Threat Intel Snapshot (2026-12-18 04:36 UTC)
 CVE-2026-151754	cisa-kev	kev:Barracuda Networks
 CVE-2026-154269	cisa-kev	kev:Drupal
+CVE-2026-133146	cisa-kev	kev:Ping Identity
 CVE-2022-32793	cisa-kev	kev:Apple
 CVE-2022-26771	cisa-kev	kev:Apple
 CVE-2024-3157	cisa-kev	kev:Google
@@ -48,7 +49,6 @@ CVE-2026-129243	cisa-kev	kev:OSGeo
 CVE-2026-136716	cisa-kev	kev:Drupal
 CVE-2026-103406	cisa-kev	kev:Hewlett Packard Enterprise (HPE)
 CVE-2026-133469	cisa-kev	kev:Vates
-CVE-2025-41450	cisa-kev	kev:Danfoss
 /*!	spamhaus-drop	malicious-netblock
 *   _____       _             __                 _____                               ______ _       _   _	spamhaus-drop	malicious-netblock
 *  |_   _|     | |           / _|               |_   _|                             |  ____| |     | | (_)	spamhaus-drop	malicious-netblock
