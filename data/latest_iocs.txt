@@ -1,4 +1,14 @@
-# Chitalu Cyber Lab - Threat Intel Snapshot (2026-12-18 17:30 UTC)
+# Chitalu Cyber Lab - Threat Intel Snapshot (2026-12-19 04:29 UTC)
+CVE-2026-152070	cisa-kev	kev:Acronis
+CVE-2026-152079	cisa-kev	kev:Acronis
+CVE-2026-146888	cisa-kev	kev:Mitel
+CVE-2026-146879	cisa-kev	kev:Mitel
+CVE-2026-146868	cisa-kev	kev:Mitel
+CVE-2026-146859	cisa-kev	kev:Mitel
+CVE-2026-146857	cisa-kev	kev:Mitel
+CVE-2026-155117	cisa-kev	kev:Mitel
+CVE-2026-155111	cisa-kev	kev:Mitel
+CVE-2026-155112	cisa-kev	kev:Mitel
 CVE-2026-151754	cisa-kev	kev:Barracuda Networks
 CVE-2026-154269	cisa-kev	kev:Drupal
 CVE-2026-133146	cisa-kev	kev:Ping Identity
@@ -39,16 +49,6 @@ CVE-2026-144435	cisa-kev	kev:F5
 CVE-2026-131530	cisa-kev	kev:Cisco
 CVE-2026-145693	cisa-kev	kev:Microsoft
 CVE-2026-139934	cisa-kev	kev:Microsoft
-CVE-2026-80325	cisa-kev	kev:Ping Identity
-CVE-2026-80326	cisa-kev	kev:Ping Identity
-CVE-2026-87887	cisa-kev	kev:Acronis
-CVE-2026-125160	cisa-kev	kev:TYPO3
-CVE-2026-61500	cisa-kev	kev:Rejetto
-CVE-2026-120705	cisa-kev	kev:OSGeo
-CVE-2026-129243	cisa-kev	kev:OSGeo
-CVE-2026-136716	cisa-kev	kev:Drupal
-CVE-2026-103406	cisa-kev	kev:Hewlett Packard Enterprise (HPE)
-CVE-2026-133469	cisa-kev	kev:Vates
 /*!	spamhaus-drop	malicious-netblock
 *   _____       _             __                 _____                               ______ _       _   _	spamhaus-drop	malicious-netblock
 *  |_   _|     | |           / _|               |_   _|                             |  ____| |     | | (_)	spamhaus-drop	malicious-netblock
