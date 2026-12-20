@@ -1,4 +1,4 @@
-# Chitalu Cyber Lab - Threat Intel Snapshot (2026-12-19 16:44 UTC)
+# Chitalu Cyber Lab - Threat Intel Snapshot (2026-12-20 04:13 UTC)
 CVE-2026-152070	cisa-kev	kev:Acronis
 CVE-2026-152079	cisa-kev	kev:Acronis
 CVE-2026-146888	cisa-kev	kev:Mitel
