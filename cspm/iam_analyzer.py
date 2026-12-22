@@ -100,21 +100,44 @@ def audit_iam_policy(filepath: Path) -> list[str]:
             findings.append(_review(filepath, index, f"{error}; statement was not evaluated"))
             continue
 
-        wildcard_resource = "*" in resources
-        if "*" in actions and wildcard_resource:
+        # IAM supports both '*' (zero or more characters) and '?' (one
+        # character) inside ARN segments. Checking only for a Resource value
+        # exactly equal to '*' misses scoped-looking but still broad patterns.
+        wildcard_resource = any(
+            "*" in resource or "?" in resource for resource in resources
+        )
+        global_wildcard_resource = "*" in resources
+
+        if "*" in actions and global_wildcard_resource:
             findings.append(
                 f"[CRITICAL | CIS AWS 1.16] {filepath.name} (Stmt #{index}): "
                 "Full wildcard administrator permissions ('Action': '*', 'Resource': '*')."
             )
+        elif "*" in actions and wildcard_resource:
+            findings.append(_review(
+                filepath, index,
+                "Action '*' targets a wildcard ARN resource scope; manually inspect "
+                "the exact resources matched by this policy",
+            ))
+
         for action in actions:
-            if action in PRIVESC_ACTIONS and wildcard_resource and not condition:
-                findings.append(
-                    f"[HIGH | CIS AWS 1.15] {filepath.name} (Stmt #{index}): "
-                    f"Unscoped privilege-escalation vector '{action}' on '*' without Conditions."
-                )
+            if action in PRIVESC_ACTIONS and wildcard_resource:
+                if condition:
+                    findings.append(_review(
+                        filepath, index,
+                        f"Sensitive permission '{action}' targets a wildcard resource. "
+                        "A Condition is present, but this analyser does not evaluate "
+                        "whether it actually restricts the permission",
+                    ))
+                else:
+                    findings.append(
+                        f"[HIGH | CIS AWS 1.15] {filepath.name} (Stmt #{index}): "
+                        f"Sensitive privilege-escalation permission '{action}' targets "
+                        "a wildcard resource without a Condition."
+                    )
             elif action.endswith(":*") and wildcard_resource:
                 findings.append(
                     f"[MEDIUM | Least-Privilege] {filepath.name} (Stmt #{index}): "
-                    f"Wildcard service permission '{action}' across all resources."
+                    f"Wildcard service permission '{action}' targets a wildcard resource pattern."
                 )
     return findings
