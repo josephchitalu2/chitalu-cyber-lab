@@ -151,7 +151,7 @@ def audit_iam_policy(filepath: Path) -> list[str]:
                         f"Sensitive privilege-escalation permission pattern '{action}' "
                         "targets a wildcard resource without a Condition."
                     )
-            elif action.endswith(":*") and wildcard_resource:
+            elif action.casefold().endswith(":*") and wildcard_resource:
                 findings.append(
                     f"[MEDIUM | Least-Privilege] {filepath.name} (Stmt #{index}): "
                     f"Wildcard service permission '{action}' targets a wildcard resource pattern."
