@@ -89,6 +89,23 @@ class TestSecurityEngines(unittest.TestCase):
                     self.assertTrue(any(x.startswith("[HIGH |") for x in findings))
 
 
+    def test_iam_policy_service_wildcard_is_case_insensitive(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "service-wildcard.json"
+            for action in ("s3:*", "S3:*"):
+                with self.subTest(action=action):
+                    document = {
+                        "Statement": {
+                            "Effect": "Allow",
+                            "Action": action,
+                            "Resource": "arn:aws:s3:::example-bucket/*",
+                        }
+                    }
+                    path.write_text(json.dumps(document), encoding="utf-8")
+                    findings = audit_iam_policy(path)
+                    self.assertTrue(any(x.startswith("[MEDIUM |") for x in findings))
+
+
     def test_iam_policy_matches_wildcarded_and_case_insensitive_actions(self):
         action_values = ["iam:Pass*", "iam:Pass?ole", "IAM:PASSROLE"]
         with tempfile.TemporaryDirectory() as directory:
