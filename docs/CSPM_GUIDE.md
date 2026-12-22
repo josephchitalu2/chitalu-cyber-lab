@@ -35,6 +35,12 @@ shapes produce explicit review/error findings and are not silently treated as
 safe. `NotAction` and `NotResource` require set-complement evaluation; this
 starter reports them for manual review rather than implying full coverage.
 
+Resource wildcards are detected when `*` or `?` appears anywhere in a
+resource value, including inside an ARN segment. A non-empty `Condition`
+does not automatically suppress a sensitive-permission finding: this analyser
+does not evaluate condition semantics, so those cases are reported for manual
+review instead of being treated as safe.
+
 The checks are heuristic and intentionally narrow. They are not an AWS policy
 simulator, an exhaustive IAM authorisation evaluator or a CIS certification.
 Review effective permissions with AWS's current policy evaluation tools before
