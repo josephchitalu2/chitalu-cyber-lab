@@ -49,7 +49,7 @@ def _string_values(value, field_name: str) -> list[str]:
 def _action_pattern_matches(action_pattern: str, target_action: str) -> bool:
     """Match IAM action patterns case-insensitively, supporting only '*' and '?'."""
     pattern = re.escape(action_pattern.casefold())
-    pattern = pattern.replace(r"\\*", ".*").replace(r"\\?", ".")
+    pattern = pattern.replace(r"\*", ".*").replace(r"\?", ".")
     return re.fullmatch(pattern, target_action.casefold()) is not None
 
 
