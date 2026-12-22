@@ -88,6 +88,25 @@ class TestSecurityEngines(unittest.TestCase):
                     findings = audit_iam_policy(path)
                     self.assertTrue(any(x.startswith("[HIGH |") for x in findings))
 
+
+    def test_iam_policy_matches_wildcarded_and_case_insensitive_actions(self):
+        action_values = ["iam:Pass*", "iam:Pass?ole", "IAM:PASSROLE"]
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "wildcard-action.json"
+            for action in action_values:
+                with self.subTest(action=action):
+                    document = {
+                        "Statement": {
+                            "Effect": "Allow",
+                            "Action": action,
+                            "Resource": "arn:aws:iam::123456789012:role/*",
+                        }
+                    }
+                    path.write_text(json.dumps(document), encoding="utf-8")
+                    findings = audit_iam_policy(path)
+                    self.assertTrue(any(x.startswith("[HIGH |") for x in findings))
+
+
     def test_iam_policy_condition_does_not_silence_sensitive_permission(self):
         document = {
             "Statement": {
