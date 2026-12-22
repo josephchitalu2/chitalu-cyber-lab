@@ -36,7 +36,11 @@ safe. `NotAction` and `NotResource` require set-complement evaluation; this
 starter reports them for manual review rather than implying full coverage.
 
 Resource wildcards are detected when `*` or `?` appears anywhere in a
-resource value, including inside an ARN segment. A non-empty `Condition`
+resource value, including inside an ARN segment. Action patterns are also checked
+against the known sensitive-permission list using AWS's case-insensitive action
+matching and the supported `*` and `?` wildcards; for example, patterns such as
+`iam:Pass*` are not treated as harmless unknown strings. This remains a narrow
+heuristic, not a complete action catalogue or policy evaluator. A non-empty `Condition`
 does not automatically suppress a sensitive-permission finding: this analyser
 does not evaluate condition semantics, so those cases are reported for manual
 review instead of being treated as safe.
