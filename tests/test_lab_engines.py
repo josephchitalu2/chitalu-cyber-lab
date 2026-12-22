@@ -63,6 +63,65 @@ class TestSecurityEngines(unittest.TestCase):
             self.assertTrue(findings[0].startswith("[REVIEW |"))
             self.assertIn("NotAction/NotResource", findings[0])
 
+    def test_iam_policy_detects_wildcards_inside_resource_arns(self):
+        documents = [
+            {
+                "Statement": {
+                    "Effect": "Allow",
+                    "Action": "iam:PassRole",
+                    "Resource": "arn:aws:iam::123456789012:role/service-*",
+                }
+            },
+            {
+                "Statement": {
+                    "Effect": "Allow",
+                    "Action": "iam:PassRole",
+                    "Resource": "arn:aws:iam::123456789012:role/service-?",
+                }
+            },
+        ]
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "wildcard-arn.json"
+            for document in documents:
+                with self.subTest(resource=document["Statement"]["Resource"]):
+                    path.write_text(json.dumps(document), encoding="utf-8")
+                    findings = audit_iam_policy(path)
+                    self.assertTrue(any(x.startswith("[HIGH |") for x in findings))
+
+    def test_iam_policy_condition_does_not_silence_sensitive_permission(self):
+        document = {
+            "Statement": {
+                "Effect": "Allow",
+                "Action": "iam:PassRole",
+                "Resource": "arn:aws:iam::123456789012:role/*",
+                "Condition": {
+                    "StringEquals": {
+                        "iam:PassedToService": "ec2.amazonaws.com"
+                    }
+                },
+            }
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "condition-review.json"
+            path.write_text(json.dumps(document), encoding="utf-8")
+            findings = audit_iam_policy(path)
+            self.assertEqual(len(findings), 1)
+            self.assertTrue(findings[0].startswith("[REVIEW |"))
+            self.assertIn("does not evaluate", findings[0])
+
+    def test_iam_policy_narrow_resource_does_not_trigger_wildcard_finding(self):
+        document = {
+            "Statement": {
+                "Effect": "Allow",
+                "Action": "iam:PassRole",
+                "Resource": "arn:aws:iam::123456789012:role/specific-service-role",
+            }
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "narrow-resource.json"
+            path.write_text(json.dumps(document), encoding="utf-8")
+            self.assertEqual(audit_iam_policy(path), [])
+
     def test_iam_policy_file_size_is_bounded(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "large.json"
