@@ -1,5 +1,6 @@
 """Fail-closed static checks for common AWS IAM policy risks."""
 import json
+import re
 from pathlib import Path
 
 PRIVESC_ACTIONS = {
@@ -42,6 +43,14 @@ def _string_values(value, field_name: str) -> list[str]:
     if not values or any(not item or item != item.strip() for item in values):
         raise ValueError(f"{field_name} contains an empty or whitespace-padded value")
     return values
+
+
+
+def _action_pattern_matches(action_pattern: str, target_action: str) -> bool:
+    """Match IAM action patterns case-insensitively, supporting only '*' and '?'."""
+    pattern = re.escape(action_pattern.casefold())
+    pattern = pattern.replace(r"\\*", ".*").replace(r"\\?", ".")
+    return re.fullmatch(pattern, target_action.casefold()) is not None
 
 
 def audit_iam_policy(filepath: Path) -> list[str]:
@@ -121,19 +130,26 @@ def audit_iam_policy(filepath: Path) -> list[str]:
             ))
 
         for action in actions:
-            if action in PRIVESC_ACTIONS and wildcard_resource:
+            # A global Action '*' has already been handled above. For other
+            # patterns, match known sensitive actions case-insensitively.
+            # AWS permits '*' and '?' inside action names, not just ':*'.
+            matches_sensitive_action = action != "*" and any(
+                _action_pattern_matches(action, sensitive_action)
+                for sensitive_action in PRIVESC_ACTIONS
+            )
+            if matches_sensitive_action and wildcard_resource:
                 if condition:
                     findings.append(_review(
                         filepath, index,
-                        f"Sensitive permission '{action}' targets a wildcard resource. "
+                        f"Sensitive permission pattern '{action}' targets a wildcard resource. "
                         "A Condition is present, but this analyser does not evaluate "
                         "whether it actually restricts the permission",
                     ))
                 else:
                     findings.append(
                         f"[HIGH | CIS AWS 1.15] {filepath.name} (Stmt #{index}): "
-                        f"Sensitive privilege-escalation permission '{action}' targets "
-                        "a wildcard resource without a Condition."
+                        f"Sensitive privilege-escalation permission pattern '{action}' "
+                        "targets a wildcard resource without a Condition."
                     )
             elif action.endswith(":*") and wildcard_resource:
                 findings.append(
