@@ -1,4 +1,4 @@
-# Chitalu Cyber Lab - Threat Intel Snapshot (2026-12-22 18:56 UTC)
+# Chitalu Cyber Lab - Threat Intel Snapshot (2026-12-23 05:21 UTC)
 CVE-2026-138442	cisa-kev	kev:ServiceNow
 CVE-2026-145459	cisa-kev	kev:Apple
 CVE-2026-152070	cisa-kev	kev:Acronis
