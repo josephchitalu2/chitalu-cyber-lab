@@ -1,6 +1,9 @@
 """Fail-closed static checks for common AWS IAM policy risks."""
+import errno
 import json
+import os
 import re
+import stat
 from pathlib import Path
 
 PRIVESC_ACTIONS = {
@@ -53,18 +56,57 @@ def _action_pattern_matches(action_pattern: str, target_action: str) -> bool:
     return re.fullmatch(pattern, target_action.casefold()) is not None
 
 
+def _read_policy_bytes(filepath: Path) -> bytes:
+    """Read one bounded regular file without following links or blocking on special files."""
+    flags = os.O_RDONLY | getattr(os, "O_CLOEXEC", 0)
+    flags |= getattr(os, "O_NONBLOCK", 0) | getattr(os, "O_NOFOLLOW", 0)
+    try:
+        descriptor = os.open(filepath, flags)
+    except OSError as error:
+        if error.errno == errno.ELOOP:
+            raise ValueError("symbolic-link policy files are not accepted") from None
+        raise
+    try:
+        before = os.fstat(descriptor)
+        if not stat.S_ISREG(before.st_mode):
+            raise ValueError("policy input must be a regular file")
+        if before.st_size > MAX_POLICY_BYTES:
+            raise ValueError(f"policy exceeds the {MAX_POLICY_BYTES}-byte limit")
+
+        chunks = []
+        total = 0
+        while total <= MAX_POLICY_BYTES:
+            chunk = os.read(descriptor, min(1024 * 1024, MAX_POLICY_BYTES + 1 - total))
+            if not chunk:
+                break
+            chunks.append(chunk)
+            total += len(chunk)
+
+        after = os.fstat(descriptor)
+        before_identity = (
+            before.st_dev, before.st_ino, before.st_size,
+            before.st_mtime_ns, before.st_ctime_ns,
+        )
+        after_identity = (
+            after.st_dev, after.st_ino, after.st_size,
+            after.st_mtime_ns, after.st_ctime_ns,
+        )
+        if total > MAX_POLICY_BYTES:
+            raise ValueError(f"policy exceeds the {MAX_POLICY_BYTES}-byte limit")
+        if before_identity != after_identity or total != before.st_size:
+            raise ValueError("policy file changed while it was being read")
+        return b"".join(chunks)
+    finally:
+        os.close(descriptor)
+
+
 def audit_iam_policy(filepath: Path) -> list[str]:
     """Inspect a bounded IAM policy; invalid or unsupported shapes are never silently accepted."""
     filepath = Path(filepath)
-    if filepath.is_symlink():
-        return _error(filepath, "symbolic-link policy files are not accepted")
     try:
-        with filepath.open("rb") as handle:
-            raw = handle.read(MAX_POLICY_BYTES + 1)
-    except OSError as error:
-        return _error(filepath, f"could not read policy ({type(error).__name__})")
-    if len(raw) > MAX_POLICY_BYTES:
-        return _error(filepath, f"policy exceeds the {MAX_POLICY_BYTES}-byte limit")
+        raw = _read_policy_bytes(filepath)
+    except (OSError, ValueError) as error:
+        return _error(filepath, f"could not safely read policy ({error})")
     try:
         document = json.loads(
             raw.decode("utf-8"),
