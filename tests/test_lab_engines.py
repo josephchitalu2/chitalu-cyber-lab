@@ -1,4 +1,5 @@
 import json
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -163,6 +164,52 @@ class TestSecurityEngines(unittest.TestCase):
             path = Path(directory) / "large.json"
             path.write_bytes(b" " * (MAX_POLICY_BYTES + 1))
             self.assertIn("byte limit", audit_iam_policy(path)[0])
+
+    def test_iam_policy_rejects_symlink_without_reading_target(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            target = root / "real.json"
+            target.write_text('{"Statement":{"Effect":"Allow","Action":"*","Resource":"*"}}')
+            link = root / "link.json"
+            try:
+                link.symlink_to(target)
+            except (OSError, NotImplementedError):
+                self.skipTest("symlinks unavailable")
+            findings = audit_iam_policy(link)
+            self.assertTrue(findings)
+            self.assertIn("symbolic-link", findings[0])
+
+    def test_iam_policy_rejects_fifo_without_blocking(self):
+        if not hasattr(os, "mkfifo"):
+            self.skipTest("named pipes unavailable")
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "policy.fifo"
+            os.mkfifo(path)
+            findings = audit_iam_policy(path)
+            self.assertTrue(findings)
+            self.assertIn("regular file", findings[0])
+
+    def test_iam_policy_rejects_file_changed_during_read(self):
+        from unittest.mock import patch
+
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "changing.json"
+            path.write_text('{"Statement":{"Effect":"Allow","Action":"s3:GetObject","Resource":"*"}}')
+            real_read = os.read
+            changed = False
+
+            def mutate_after_read(descriptor, size):
+                nonlocal changed
+                data = real_read(descriptor, size)
+                if not changed:
+                    changed = True
+                    path.write_text('{"Statement":{"Effect":"Deny","Action":"*","Resource":"*"}}')
+                return data
+
+            with patch("cspm.iam_analyzer.os.read", side_effect=mutate_after_read):
+                findings = audit_iam_policy(path)
+            self.assertTrue(findings)
+            self.assertIn("changed while it was being read", findings[0])
 
 
 if __name__ == "__main__":
