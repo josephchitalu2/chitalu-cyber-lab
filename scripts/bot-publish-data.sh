@@ -9,7 +9,7 @@
 # the history and main stays yours. Files keep their relative paths.
 set -euo pipefail
 
-branch="${DATA_BRANCH:-data}"
+branch="data"
 [ "$#" -gt 0 ] || { echo "usage: $0 file [file...]" >&2; exit 2; }
 
 cd "$(git rev-parse --show-toplevel)"
