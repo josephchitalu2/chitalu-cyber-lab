@@ -1,4 +1,4 @@
-# Chitalu Cyber Lab - Threat Intel Snapshot (2026-12-25 18:30 UTC)
+# Chitalu Cyber Lab - Threat Intel Snapshot (2026-12-26 05:08 UTC)
 CVE-2026-156442	cisa-kev	kev:Quantum
 CVE-2026-156441	cisa-kev	kev:Quantum
 CVE-2026-125615	cisa-kev	kev:Six Apart
