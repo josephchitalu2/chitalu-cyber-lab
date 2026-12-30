@@ -1,4 +1,12 @@
-# Chitalu Cyber Lab - Threat Intel Snapshot (2026-12-30 05:34 UTC)
+# Chitalu Cyber Lab - Threat Intel Snapshot (2026-12-30 19:13 UTC)
+CVE-2026-107105	cisa-kev	kev:Trellix
+CVE-2026-149566	cisa-kev	kev:Broadcom
+CVE-2026-13403	cisa-kev	kev:Trellix
+CVE-2026-107101	cisa-kev	kev:Trellix
+CVE-2026-94182	cisa-kev	kev:PaperCut
+CVE-2026-160616	cisa-kev	kev:PaperCut
+CVE-2026-160618	cisa-kev	kev:PaperCut
+CVE-2026-160619	cisa-kev	kev:PaperCut
 CVE-2026-161211	cisa-kev	kev:Validator
 CVE-2026-52728	cisa-kev	kev:pluginsGLPI
 CVE-2020-15175	cisa-kev	kev:GLPI Project / Teclib
@@ -41,14 +49,6 @@ CVE-2025-4388	cisa-kev	kev:Liferay
 CVE-2025-46337	cisa-kev	kev:ADOdb
 CVE-2024-38474	cisa-kev	kev:Apache
 CVE-2024-25608	cisa-kev	kev:Liferay
-CVE-2024-37152	cisa-kev	kev:Argo Project
-CVE-2023-45648	cisa-kev	kev:Apache
-CVE-2022-0342	cisa-kev	kev:Zyxel
-CVE-2026-142383	cisa-kev	kev:Fortinet
-CVE-2026-131524	cisa-kev	kev:Cisco
-CVE-2026-145705	cisa-kev	kev:Microsoft
-CVE-2026-142119	cisa-kev	kev:ONLYOFFICE
-CVE-2026-123903	cisa-kev	kev:Broadcom
 /*!	spamhaus-drop	malicious-netblock
 *   _____       _             __                 _____                               ______ _       _   _	spamhaus-drop	malicious-netblock
 *  |_   _|     | |           / _|               |_   _|                             |  ____| |     | | (_)	spamhaus-drop	malicious-netblock
