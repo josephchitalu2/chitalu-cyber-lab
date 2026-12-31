@@ -1,4 +1,5 @@
-# Chitalu Cyber Lab - Threat Intel Snapshot (2026-12-31 05:37 UTC)
+# Chitalu Cyber Lab - Threat Intel Snapshot (2026-12-31 19:39 UTC)
+CVE-2026-160777	cisa-kev	kev:Halo Service Solutions
 CVE-2026-107105	cisa-kev	kev:Trellix
 CVE-2026-149566	cisa-kev	kev:Broadcom
 CVE-2026-13403	cisa-kev	kev:Trellix
@@ -48,7 +49,6 @@ CVE-2025-4123	cisa-kev	kev:Grafana
 CVE-2025-4388	cisa-kev	kev:Liferay
 CVE-2025-46337	cisa-kev	kev:ADOdb
 CVE-2024-38474	cisa-kev	kev:Apache
-CVE-2024-25608	cisa-kev	kev:Liferay
 /*!	spamhaus-drop	malicious-netblock
 *   _____       _             __                 _____                               ______ _       _   _	spamhaus-drop	malicious-netblock
 *  |_   _|     | |           / _|               |_   _|                             |  ____| |     | | (_)	spamhaus-drop	malicious-netblock
