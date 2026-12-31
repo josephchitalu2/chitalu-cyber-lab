@@ -1,4 +1,4 @@
-# Chitalu Cyber Lab - Threat Intel Snapshot (2026-12-30 19:13 UTC)
+# Chitalu Cyber Lab - Threat Intel Snapshot (2026-12-31 05:37 UTC)
 CVE-2026-107105	cisa-kev	kev:Trellix
 CVE-2026-149566	cisa-kev	kev:Broadcom
 CVE-2026-13403	cisa-kev	kev:Trellix
